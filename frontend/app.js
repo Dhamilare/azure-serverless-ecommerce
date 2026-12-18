@@ -671,23 +671,46 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // API Console Forms
+  document.getElementById('createProdPriceKobo').addEventListener('input', (e) => {
+    document.getElementById('createProdNgnHint').textContent = formatNGN(e.target.value || 0);
+  });
+
+  document.getElementById('createProdImageUrl').addEventListener('input', (e) => {
+    const url = e.target.value.trim();
+    const img = document.getElementById('createProdImgPreview');
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      img.src = url;
+      img.classList.remove('hidden');
+    } else {
+      img.classList.add('hidden');
+      img.removeAttribute('src');
+    }
+  });
+
   document.getElementById('formCreateProduct').addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
+    const imageUrl = (fd.get('image_url') || '').toString().trim();
+
+    const payload = {
+      sku: fd.get('sku'),
+      name: fd.get('name'),
+      category: fd.get('category'),
+      description: fd.get('description'),
+      price_kobo: Number(fd.get('price_kobo')),
+      stock_qty: Number(fd.get('stock_qty')),
+      ...(imageUrl ? { image_url: imageUrl } : {}),
+    };
+
     try {
       await apiCall(state.config.catalogUrl, '/v1/products', {
         method: 'POST',
-        body: {
-          sku: fd.get('sku'),
-          name: fd.get('name'),
-          category: fd.get('category'),
-          description: fd.get('description'),
-          price_kobo: Number(fd.get('price_kobo')),
-          stock_qty: Number(fd.get('stock_qty')),
-        },
+        body: payload,
       });
       showToast('Admin product created!', 'success');
       e.target.reset();
+      document.getElementById('createProdNgnHint').textContent = '₦0.00';
+      document.getElementById('createProdImgPreview').classList.add('hidden');
       loadProducts();
     } catch (err) {
       showToast(err.message, 'error');

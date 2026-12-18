@@ -297,12 +297,22 @@
             </h3>
           </div>
           <form id="formCreateProduct" class="grid grid-cols-2 gap-3 text-xs">
-            <input name="sku" placeholder="SKU (e.g. APL-AIRPODS)" required class="col-span-1 px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
-            <input name="category" placeholder="Category (e.g. Audio)" required class="col-span-1 px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+            <input name="sku" placeholder="SKU (e.g. APL-AIRPODS-P2)" required class="col-span-1 px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+            <input name="category" placeholder="Category (Laptops, Audio, Accessories, Monitors)" required class="col-span-1 px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             <input name="name" placeholder="Product Name" required class="col-span-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
-            <input name="price_kobo" type="number" placeholder="Price in Kobo (e.g. 1500000)" required class="col-span-1 px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
-            <input name="stock_qty" type="number" placeholder="Stock Qty (e.g. 20)" required class="col-span-1 px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+            <div class="col-span-1 space-y-1">
+              <input id="createProdPriceKobo" name="price_kobo" type="number" min="100" placeholder="Price in Kobo (e.g. 3500000)" required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+              <div class="text-[11px] text-slate-500 px-1">Preview: <span id="createProdNgnHint" class="font-semibold text-emerald-600 tabular-nums">₦0.00</span></div>
+            </div>
+            <div class="col-span-1 space-y-1">
+              <input name="stock_qty" type="number" min="0" placeholder="Stock Qty (e.g. 20)" required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+              <div class="text-[11px] text-slate-400 px-1">Available inventory units</div>
+            </div>
             <input name="description" placeholder="Short Description" required class="col-span-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+            <div class="col-span-2 flex items-center gap-3">
+              <input id="createProdImageUrl" name="image_url" type="url" placeholder="Image URL (https://... optional — uses default if blank)" class="flex-1 px-3 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+              <img id="createProdImgPreview" src="" alt="Preview" class="hidden w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0" />
+            </div>
             <button type="submit" class="btn-press col-span-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold text-white shadow-sm transition">
               Create Product in Catalog Service
             </button>
