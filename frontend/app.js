@@ -647,10 +647,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('cfgNotifUrl').value = DEFAULT_CONFIG.notifUrl;
   });
   document.getElementById('btnPresetAzure').addEventListener('click', () => {
-    document.getElementById('cfgCatalogUrl').value = 'https://func-ec-catalog-xxxx.azurewebsites.net/api';
-    document.getElementById('cfgOrderUrl').value = 'https://func-ec-order-xxxx.azurewebsites.net/api';
-    document.getElementById('cfgPaymentUrl').value = 'https://func-ec-payment-xxxx.azurewebsites.net/api';
-    document.getElementById('cfgNotifUrl').value = 'https://func-ec-notif-xxxx.azurewebsites.net/api';
+    document.getElementById('cfgCatalogUrl').value = 'https://func-ec-catalog-ec0154909.azurewebsites.net/api';
+    document.getElementById('cfgOrderUrl').value = 'https://func-ec-order-ec0154909.azurewebsites.net/api';
+    document.getElementById('cfgPaymentUrl').value = 'https://func-ec-payment-ec0154909.azurewebsites.net/api';
+    document.getElementById('cfgNotifUrl').value = 'https://func-ec-notif-ec0154909.azurewebsites.net/api';
   });
 
   document.getElementById('formSettings').addEventListener('submit', (e) => {
