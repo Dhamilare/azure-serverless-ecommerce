@@ -1,0 +1,1 @@
+"""Shared enterprise kernel for serverless e-commerce microservices."""

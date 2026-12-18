@@ -1,0 +1,22 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "SERVICE_NAME": "payment-service",
+    "GOOGLE_CLIENT_ID": "YOUR_GOOGLE_CLIENT_ID",
+    "COSMOS_ENDPOINT": "https://your_endpoint_name.documents.azure.com:443/",
+    "COSMOS_KEY": "YOUR_COSMOS_KEY",
+    "COSMOS_DATABASE": "YOUR_DATABASE_NAME",
+    "ServiceBusConnection": "Endpoint=sb://YOUR_SB.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=YOUR_KEY",
+    "PAYMENT_EVENTS_TOPIC": "payment-events",
+    "PAYSTACK_SECRET_KEY": "YOUR_PAYSTACK_SECRET_KEY",
+    "PAYSTACK_CALLBACK_URL": "http://localhost:5500/index.html",
+    "LOCAL_MOCK_BUS": "false"
+  },
+  "Host": {
+    "LocalHttpPort": 7073,
+    "CORS": "*",
+    "CORSCredentials": false
+  }
+}

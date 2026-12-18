@@ -1,0 +1,21 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "SERVICE_NAME": "order-service",
+    "GOOGLE_CLIENT_ID": "YOUR_GOOGLE_CLIENT_ID",
+    "ADMIN_EMAILS": "YOUR_GOOGLE_ADMIN_EMAIL",
+    "COSMOS_ENDPOINT": "https://your_endpoint_name.documents.azure.com:443/",
+    "COSMOS_KEY": "YOUR_COSMOS_KEY",
+    "COSMOS_DATABASE": "YOUR_DATABASE_NAME",
+    "ServiceBusConnection": "Endpoint=sb://YOUR_SB.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=YOUR_KEY",
+    "ORDER_EVENTS_TOPIC": "order-events",
+    "LOCAL_MOCK_BUS": "false"
+  },
+  "Host": {
+    "LocalHttpPort": 7072,
+    "CORS": "*",
+    "CORSCredentials": false
+  }
+}
